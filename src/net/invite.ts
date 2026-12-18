@@ -1,7 +1,7 @@
-/** Invite links for "play a friend": https://petanque.amunozo.com/?room=CODE. Pure. */
+/** Invite links for "play a friend": https://www.amunozo.com/petanque/?room=CODE. Pure. */
 import { normalizeRoomCode } from './protocol';
 
-export const INVITE_BASE_URL = 'https://petanque.amunozo.com/';
+export const INVITE_BASE_URL = 'https://www.amunozo.com/petanque/';
 export const ROOM_PARAM = 'room';
 /** `?online=1` shows the online entry to players on this device (the hidden "online beta" switch). */
 export const ONLINE_PARAM = 'online';

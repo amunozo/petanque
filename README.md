@@ -21,9 +21,9 @@ Set `BUILD_ID=...` when building to change the id shown on screen (defaults to `
 
 ## Live versions
 
-- Latest (`main` and `ccr-*` branch pushes): https://petanque.amunozo.com/
+- Latest (`main` and `ccr-*` branch pushes): https://www.amunozo.com/petanque/
 - Frozen versions, one per `package.json` version (bump it to freeze a phase):
-  https://petanque.amunozo.com/v/v<version>/, e.g. https://petanque.amunozo.com/v/v0.5.0/
+  https://www.amunozo.com/petanque/v/v<version>/, e.g. https://www.amunozo.com/petanque/v/v0.5.0/
 
 The build id (tag, or `<branch>@<short sha>`) is shown in the top-left corner so you
 can confirm which version is loaded (developer mode, `?dev=1`). The app is a PWA:

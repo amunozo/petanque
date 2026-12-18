@@ -21,7 +21,7 @@ export const SERVER_CONFIG = {
   /** POST /rooms tries this many random codes before giving up (collisions are rare). */
   createAttempts: 8,
   /** Browser origins allowed by CORS / for WebSocket upgrades (plus ALLOWED_ORIGINS env, comma-separated). */
-  allowedOrigins: ['https://petanque.amunozo.com'],
+  allowedOrigins: ['https://www.amunozo.com', 'https://petanque.amunozo.com'], // the second is the pre-2026-12 address (offline copies still open there)
   /** Any http://localhost:<port> / http://127.0.0.1:<port> origin is allowed (vite dev/preview). */
   allowLocalhost: true,
 } as const;

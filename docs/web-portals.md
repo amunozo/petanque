@@ -6,7 +6,7 @@ Notes from 2026-10-28, decision 2026-10-29 (below). Portal mode is live since 20
 
 Uploaded copies drift from the server (it rejects any client whose `protocolVersion`/`configHash` differs), and most
 portals have no upload API and review updates. So we only use portals that iframe our own domain:
-`https://petanque.amunozo.com/?portal=<name>`. One copy of the game, every deploy updates every portal, no pipeline,
+`https://www.amunozo.com/petanque/?portal=<name>`. One copy of the game, every deploy updates every portal, no pipeline,
 and the server's origin allowlist needs no change (the frame's origin is our domain). Implemented in
 `src/app/portal.ts` (+ analytics, install, iPhone hint, service worker, invites; see STATUS.md).
 
@@ -29,7 +29,7 @@ goatcounter.com/help/api. Not reachable: Poki guide subpages, Armor Games and Ne
 
 The 2026-10-28 notes below assumed uploaded copies; the code-change and update sections are superseded by the above.
 
-## Does portal traffic reach petanque.amunozo.com?
+## Does portal traffic reach www.amunozo.com/petanque/?
 
 No. Portals host their own copy of the build and players play on the portal's page. The domain gets no page
 visits. Only online play reaches us: it goes to the Cloudflare Worker (`petanque-server.amunozo-gamedev.workers.dev`).
@@ -67,7 +67,7 @@ What decides it is the first minute. Before uploading, check a portal player can
 
 ## Code changes needed for a portal build
 
-1. **Server origin allowlist.** `server/src/config.ts` only allows `https://petanque.amunozo.com`, and
+1. **Server origin allowlist.** `server/src/config.ts` only allows `https://www.amunozo.com`, and
    `isAllowedOrigin` (`server/src/http.ts`) matches exactly, so creating a room from a portal fails with
    `originNotAllowed`. Find the real origin in devtools after uploading, add it to `ALLOWED_ORIGINS` in
    `server/wrangler.toml`; if the portal uses changing subdomains, add suffix matching.
@@ -79,7 +79,7 @@ What decides it is the first minute. Before uploading, check a portal player can
 
 ## Analytics: one count across all versions
 
-`src/app/analytics.ts` already sends the website (`/`) and the Play app (`/app`) to the same GoatCounter site. Add
+`src/app/analytics.ts` already sends the website (`/petanque/`) and the Play app (`/petanque/app`) to the same GoatCounter site. Add
 one path per portal (`/crazygames`, `/poki`) on the same endpoint: the total is the combined count, the path
 breakdown shows the source.
 
@@ -113,14 +113,14 @@ re-upload to portals the same day as a tuning change.
 
 1. Done 2026-10-29: owner checked it framed on desktop; merged and live.
 2. Done 2026-10-29 (owner): don't count the owner's own visits (no code; GoatCounter built-ins): Settings → Ignore IPs → "Add your current
-   IP" (home network: site, Play app and portal frames alike), plus `https://petanque.amunozo.com/#toggle-goatcounter`
+   IP" (home network: site, Play app and portal frames alike), plus `https://www.amunozo.com/petanque/#toggle-goatcounter`
    once per browser (sets `skipgc` in localStorage; Chrome on the phone should cover the Play app too). Portal frames
    have their own storage, so only the IP rule covers portal test plays; mobile data is not covered.
 3. Done 2026-10-29: a framed load sends `count?p=/portal/crazygames` (checked in headless Chromium). Owner's Firefox
    test sent nothing, likely the site's old service worker or a blocker in that browser; real portal frames get
    their own storage, so accepted.
 4. SUBMITTED 2026-10-29. CrazyGames basic launch: HTML5 needs an upload (no URL field), so upload only `portals/crazygames/index.html`, a
-   loader that iframes `https://petanque.amunozo.com/?portal=crazygames` full-size (tested nested in a fake portal:
+   loader that iframes `https://www.amunozo.com/petanque/?portal=crazygames` full-size (tested nested in a fake portal:
    fills the frame, counts `/portal/crazygames`). Never needs re-uploading; deploys update it.
 5. After 2–4 weeks of numbers (`match-finished-*` on `/portal/crazygames`): CrazyGames SDK + full launch (ads,
    portal invites), then GameDistribution; itch.io any time.

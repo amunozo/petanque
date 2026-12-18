@@ -1,6 +1,6 @@
 /**
  * Portal mode: the live site embedded in a game portal's iframe
- * (`https://petanque.amunozo.com/?portal=<name>`), or framed by some other site.
+ * (`https://www.amunozo.com/petanque/?portal=<name>`), or framed by some other site.
  *
  * Portals bring their own rules (no "Install app", no links off their site, no iPhone
  * "Add to Home Screen" hint), so the game asks this file once per page load and adapts.

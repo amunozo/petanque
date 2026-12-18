@@ -27,7 +27,7 @@ lib, so a DOM import anywhere in that graph fails CI.
 | GET | `/rooms/:code/ws` | WebSocket upgrade into the room (protocol: `src/net/protocol.ts`) |
 | GET | `/health` | `{ok, protocolVersion, configHash}` |
 
-CORS allows `https://petanque.amunozo.com` and any `http://localhost:*` /
+CORS allows `https://www.amunozo.com`, the old `https://petanque.amunozo.com` and any `http://localhost:*` /
 `http://127.0.0.1:*` origin. Add more with the `ALLOWED_ORIGINS` variable
 (comma-separated) in `wrangler.toml` or the Cloudflare dashboard.
 

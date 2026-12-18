@@ -109,8 +109,8 @@ Puxe para baixo para apontar e solte para lançar. Aproxime-se do bolim, lance p
 ## Store settings
 - Category: Game → Sports. Tags (from Google's list): Sports, Simulation, Casual, Offline, Single player.
 - Email: amunozo.gamedev@proton.me
-- Website: https://petanque.amunozo.com
-- Privacy policy: https://petanque.amunozo.com/privacy.html
+- Website: https://www.amunozo.com/petanque/
+- Privacy policy: https://www.amunozo.com/petanque/privacy.html
 
 ## App content forms
 | Form | Answer |

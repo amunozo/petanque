@@ -7,9 +7,9 @@ Before every player-facing update, run the **Release checklist** in
 `docs/STATUS.md` (Play declarations + privacy page must stay true).
 
 Prototype phase: game feel first, placeholder graphics (Three.js primitives only).
-Target: mobile browsers in portrait, touch-only. Later: Google Play (PWA/TWA or
-Capacitor) and turn-based online multiplayer — not implemented yet, but the
-architecture below must keep them possible.
+Target: mobile browsers in portrait, touch-only. Online 1v1 by invite link is live
+(`src/net`, `server/`). Google Play was dropped in December 2026 (production access
+rejected); `android/` is kept for reference only.
 
 ## Stack
 - TypeScript (strict), Vite, Three.js, Vitest. No UI framework.
@@ -51,8 +51,9 @@ server/          Cloudflare Worker + Durable Object (one per room) running
   `gh-pages` branch: branch pushes -> site root (latest) AND
   `v/v<package.json version>/` (frozen per phase: bump the version to start a
   new one). Git tags can't be pushed from the cloud dev env.
-  Live at https://petanque.amunozo.com/ (custom domain via `public/CNAME`;
-  old `www.amunozo.com/petanque/` URLs redirect).
+  Live at https://www.amunozo.com/petanque/ (project page under the owner's site:
+  no custom domain, never add a `CNAME`). The old `petanque.amunozo.com` only
+  redirects here: repo `amunozo/petanque-old-domain`.
 - The build id (commit sha or tag) is shown on screen so testers can confirm
   they have the latest version.
 

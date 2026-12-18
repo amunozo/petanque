@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ANALYTICS, blankReferrer, isLocalHost, isPreviewPath, pageviewPath, shouldEnable, track, type EnableInput } from './analytics';
+import { ANALYTICS, blankReferrer, eventName, isLocalHost, isPreviewPath, pageviewPath, shouldEnable, track, type EnableInput } from './analytics';
 import { PORTALS, type Portal } from './portal';
 
 const PLAY_REFERRER = 'android-app://com.amunozo.petanque';
@@ -8,8 +8,8 @@ const PORTAL_MODES: readonly Portal[] = [...PORTALS, 'embed'];
 
 const live: EnableInput = {
   devMode: false,
-  hostname: 'petanque.amunozo.com',
-  pathname: '/',
+  hostname: 'www.amunozo.com',
+  pathname: '/petanque/',
   protocol: 'https:',
   online: true,
   forceLocal: false,
@@ -17,13 +17,13 @@ const live: EnableInput = {
 const on = (o: Partial<EnableInput> = {}, c?: { enabled: boolean; countPreviews: boolean }): boolean => shouldEnable({ ...live, ...o }, c);
 
 describe('pageviewPath', () => {
-  it('counts the website as "/" whatever the URL parameters are (they are not even an input)', () => {
-    expect(pageviewPath('')).toBe('/');
-    expect(pageviewPath('https://www.reddit.com/r/petanque/comments/abc/')).toBe('/');
+  it('counts the website as "/petanque/" whatever the URL parameters are (they are not even an input)', () => {
+    expect(pageviewPath('')).toBe('/petanque/');
+    expect(pageviewPath('https://www.reddit.com/r/petanque/comments/abc/')).toBe('/petanque/');
   });
-  it('counts the Play app (Trusted Web Activity, referrer android-app://) as "/app"', () => {
-    expect(pageviewPath('android-app://com.amunozo.petanque')).toBe('/app');
-    expect(pageviewPath('android-app://com.amunozo.petanque/')).toBe('/app');
+  it('counts the Play app (Trusted Web Activity, referrer android-app://) as "/petanque/app"', () => {
+    expect(pageviewPath('android-app://com.amunozo.petanque')).toBe('/petanque/app');
+    expect(pageviewPath('android-app://com.amunozo.petanque/')).toBe('/petanque/app');
   });
   it('counts a page view per portal when the game runs inside one, whatever the referrer says', () => {
     for (const portal of PORTAL_MODES) {
@@ -31,13 +31,13 @@ describe('pageviewPath', () => {
       expect(pageviewPath('https://www.crazygames.com/game/petanque', portal)).toBe(ANALYTICS.portalPath + portal);
       expect(pageviewPath(PLAY_REFERRER, portal)).toBe(ANALYTICS.portalPath + portal);
     }
-    expect(pageviewPath('', 'crazygames')).toBe('/portal/crazygames');
-    expect(pageviewPath('', 'embed')).toBe('/portal/embed');
+    expect(pageviewPath('', 'crazygames')).toBe('/petanque/portal/crazygames');
+    expect(pageviewPath('', 'embed')).toBe('/petanque/portal/embed');
   });
   it('keeps the website and Play app paths when there is no portal (null or omitted)', () => {
-    expect(pageviewPath('', null)).toBe('/');
-    expect(pageviewPath('https://example.com/page', null)).toBe('/');
-    expect(pageviewPath(PLAY_REFERRER, null)).toBe('/app');
+    expect(pageviewPath('', null)).toBe('/petanque/');
+    expect(pageviewPath('https://example.com/page', null)).toBe('/petanque/');
+    expect(pageviewPath(PLAY_REFERRER, null)).toBe('/petanque/app');
   });
 });
 
@@ -70,6 +70,7 @@ describe('isPreviewPath', () => {
   });
   it('leaves the live site alone', () => {
     expect(isPreviewPath('/')).toBe(false);
+    expect(isPreviewPath('/petanque/')).toBe(false);
     expect(isPreviewPath('/index.html')).toBe(false);
     expect(isPreviewPath('/privacy.html')).toBe(false);
   });
@@ -90,15 +91,21 @@ describe('shouldEnable', () => {
     expect(on({ protocol: 'http:' })).toBe(false);
   });
   it('is off for previews and frozen copies unless asked', () => {
-    expect(on({ pathname: '/exp/exp-feel/' })).toBe(false);
-    expect(on({ pathname: '/v/v0.5.0/' })).toBe(false);
-    expect(on({ pathname: '/exp/exp-feel/' }, { enabled: true, countPreviews: true })).toBe(true);
+    expect(on({ pathname: '/petanque/exp/exp-feel/' })).toBe(false);
+    expect(on({ pathname: '/petanque/v/v0.5.0/' })).toBe(false);
+    expect(on({ pathname: '/petanque/exp/exp-feel/' }, { enabled: true, countPreviews: true })).toBe(true);
   });
   it('lets test builds force localhost on, but never developer mode, offline or the master switch', () => {
     expect(on({ hostname: 'localhost', protocol: 'http:', forceLocal: true })).toBe(true);
     expect(on({ hostname: 'localhost', protocol: 'http:', forceLocal: true, devMode: true })).toBe(false);
     expect(on({ hostname: 'localhost', protocol: 'http:', forceLocal: true, online: false })).toBe(false);
     expect(on({ forceLocal: true }, { enabled: false, countPreviews: false })).toBe(false);
+  });
+});
+
+describe('eventName', () => {
+  it('prefixes events, which share one GoatCounter site with the rest of www.amunozo.com', () => {
+    expect(eventName('practice-start')).toBe('petanque-practice-start');
   });
 });
 

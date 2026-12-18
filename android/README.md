@@ -1,5 +1,9 @@
 # Android package (Trusted Web Activity)
 
+> Dropped in December 2026 (Google rejected production access). Kept for reference. The game now lives at
+> https://www.amunozo.com/petanque/; this wrapper still opens the old address, which redirects there.
+> `assetlinks.json` moved to the `amunozo/petanque-old-domain` repo.
+
 Google Play wrapper around https://petanque.amunozo.com/, generated with
 [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap) 1.25. The app has no
 game code of its own; it opens the website full-screen. `twa-manifest.json` is the

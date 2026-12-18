@@ -17,14 +17,16 @@ import type { Portal } from './portal';
 export const ANALYTICS = {
   /** Master switch. */
   enabled: true,
-  /** GoatCounter site `amunozo-petanque`. */
-  endpoint: 'https://amunozo-petanque.goatcounter.com/count',
+  /** GoatCounter site `amunozo`, shared with the rest of www.amunozo.com: hence the `petanque` prefix on every path and event. */
+  endpoint: 'https://amunozo.goatcounter.com/count',
   script: 'https://gc.zgo.at/count.js',
   /** The page view's path for the website / for the Android app (Trusted Web Activity). */
-  webPath: '/',
-  appPath: '/app',
-  /** Prefix of the page view's path inside a game portal: `/portal/<name>`, `/portal/embed` (see portal.ts). */
-  portalPath: '/portal/',
+  webPath: '/petanque/',
+  appPath: '/petanque/app',
+  /** Prefix of the page view's path inside a game portal: `/petanque/portal/<name>`, `…/embed` (see portal.ts). */
+  portalPath: '/petanque/portal/',
+  /** Prefix of every event name as GoatCounter gets it (`petanque-practice-start`). */
+  eventPrefix: 'petanque-',
   /** Count `/exp/<name>/` previews and frozen `/v/<version>/` copies? No: only the live site and the Play app. */
   countPreviews: false,
   /** Events fired before the script is ready wait here (extra ones are dropped). */
@@ -68,6 +70,9 @@ export function pageviewPath(referrer: string, portal: Portal | null = null): st
   // browser-installed PWAs, and `?source=pwa` is the manifest's start_url for those, so neither says "Play app".
   return referrer.startsWith('android-app://') ? ANALYTICS.appPath : ANALYTICS.webPath;
 }
+
+/** The event's name in the shared GoatCounter site. */
+export const eventName = (name: AnalyticsEvent): string => ANALYTICS.eventPrefix + name;
 
 /**
  * Drop the referrer from this request? Events never send it (invite links carry room codes). In portal mode the page
@@ -123,9 +128,14 @@ function send(path: string, title: string, event: boolean): void {
   }
 }
 
+function sendEvent(name: AnalyticsEvent): void {
+  const full = eventName(name);
+  send(full, full, true);
+}
+
 /** Sends one anonymous event (or waits for the script to be ready; dropped when analytics is off). */
 export function track(name: AnalyticsEvent): void {
-  if (state === 'ready') send(name, name, true);
+  if (state === 'ready') sendEvent(name);
   else if (state !== 'off' && queue.length < ANALYTICS.maxQueued) queue.push(name);
 }
 
@@ -158,7 +168,7 @@ function load(): void {
       if (getData) real.get_data = (v) => ({ ...getData(v), q: '', ...(blankReferrer(isEvent(v), pagePortal) ? { r: '' } : {}) });
       state = 'ready';
       send(pageviewPath(document.referrer, pagePortal), document.title, false);
-      for (const name of queue.splice(0)) send(name, name, true);
+      for (const name of queue.splice(0)) sendEvent(name);
     } catch {
       turnOff();
     }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 CrazyGames gameplay preview videos, recorded from the LIVE production build
-(https://petanque.amunozo.com/?portal=crazygames&lang=en&mode=ai&level=medium&seed=17 -
+(https://www.amunozo.com/petanque/?portal=crazygames&lang=en&mode=ai&level=medium&seed=17 -
 `mode=ai` is the game's own dev shortcut that skips the menu and starts a vs-computer match),
 frame-perfect.
 
@@ -24,7 +24,7 @@ Usage
     python3 store/video-src/record.py --compose-only  # rebuild the MP4s from the cached
                                                       # frames (+ covers, if they exist yet)
     python3 store/video-src/record.py --probe         # quick low-res run, sparse stills only
-    URL='https://petanque.amunozo.com/?portal=crazygames&mode=ai&level=medium&seed=17' python3 store/video-src/record.py
+    URL='https://www.amunozo.com/petanque/?portal=crazygames&mode=ai&level=medium&seed=17' python3 store/video-src/record.py
 
 Environment (outside the repo; nothing is added to package.json):
     python3 -m venv --system-site-packages ~/.cache/petanque-video-venv
@@ -62,7 +62,7 @@ STORE = ROOT / "store" / "crazygames"
 CACHE = Path(os.environ.get("PETANQUE_VIDEO_CACHE") or (Path.home() / ".cache" / "petanque-video"))
 
 FPS = 30
-DEFAULT_URL = "https://petanque.amunozo.com/?portal=crazygames&lang=en&mode=ai&level=medium&seed=17"
+DEFAULT_URL = "https://www.amunozo.com/petanque/?portal=crazygames&lang=en&mode=ai&level=medium&seed=17"
 
 VIDEOS = {
     "landscape": {

@@ -14,7 +14,7 @@ Links used everywhere:
 - Group: https://groups.google.com/g/petanque-testers
 - Opt in: https://play.google.com/apps/testing/com.amunozo.petanque
 - Play: https://play.google.com/store/apps/details?id=com.amunozo.petanque
-- Browser: https://petanque.amunozo.com
+- Browser: https://www.amunozo.com/petanque/
 
 Status: [ ] = not posted yet. Tick and date when posted.
 
@@ -69,7 +69,7 @@ accounts (~100 karma) get filtered.
 **Title:** [Mobile] (Android) + Browser – Pétanque: Boules & Petanca
 
 > **Game Title:** Pétanque: Boules & Petanca
-> **Playable Link:** https://petanque.amunozo.com (browser, any device)
+> **Playable Link:** https://www.amunozo.com/petanque/ (browser, any device)
 > **Android (closed test):** join https://groups.google.com/g/petanque-testers, then opt in at https://play.google.com/apps/testing/com.amunozo.petanque
 > **Platform:** Browser, Android
 > **Description:** Pétanque is the French game of boules: throw steel balls as close as you can to a small wooden jack, or knock your opponent's boules away. I wanted a mobile version that feels like the real thing, so every throw runs on physics. Heavy boules sink into the gravel, the jack is light and easy to move, and the ground is never perfectly flat. You pull back, aim and release, and choose a roll, a half-lob or a high lob to point, or you shoot to clear a rival boule. It follows the official tête-à-tête rules: 3 boules each, first to 13, or a quick game to 7. You can play the computer on three difficulty levels, play a friend on the same phone, or practise. I'm working on online multiplayer next. Thanks to tester feedback I recently made the high lob riskier and shooting more precise, and I'd love to know how the balance feels now.
@@ -86,7 +86,7 @@ Skip until the account qualifies.
 > I'm a solo dev making a pétanque game with real throw physics. You can roll, lob or shoot, play the computer on three levels, or play a friend on the same phone. It's in closed testing, and Google needs 12 testers for 14 days before I can launch.
 >
 > Google Play: https://play.google.com/store/apps/details?id=com.amunozo.petanque (join https://groups.google.com/g/petanque-testers first, then opt in at https://play.google.com/apps/testing/com.amunozo.petanque)
-> No phone handy? It also runs in the browser: https://petanque.amunozo.com
+> No phone handy? It also runs in the browser: https://www.amunozo.com/petanque/
 >
 > Free, no account needed. I'd especially like to hear how the throws feel.
 
@@ -97,7 +97,7 @@ GIF of a shot hitting a boule.
 **Title:** Spent months getting the "carreau" right in my pétanque game. Looking for testers
 
 > When a shot hits a boule dead on and your boule stays in its place, that's a carreau, the best shot in pétanque. Getting the physics to make it hard but possible took a lot of tuning. The game is in closed testing on Android (Google needs 12 testers for 14 days) and is also playable in the browser:
-> 🌐 https://petanque.amunozo.com
+> 🌐 https://www.amunozo.com/petanque/
 > 🤖 Group: https://groups.google.com/g/petanque-testers, then opt in: https://play.google.com/apps/testing/com.amunozo.petanque
 > Feedback on how the throws feel is very welcome!
 
@@ -131,7 +131,7 @@ ask an admin first.
 > 3. Télécharger l'appli : https://play.google.com/store/apps/details?id=com.amunozo.petanque
 > 4. La garder installée 2 semaines
 >
-> Sur iPhone, on peut jouer dans le navigateur : https://petanque.amunozo.com
+> Sur iPhone, on peut jouer dans le navigateur : https://www.amunozo.com/petanque/
 > Tous vos avis de joueurs sont les bienvenus, surtout sur le réalisme des boules ! Merci beaucoup 🙏
 
 **ES:**
@@ -144,7 +144,7 @@ ask an admin first.
 > 3. Descargar la app: https://play.google.com/store/apps/details?id=com.amunozo.petanque
 > 4. Mantenerla instalada 2 semanas
 >
-> Si tienes iPhone, puedes jugar en el navegador: https://petanque.amunozo.com
+> Si tienes iPhone, puedes jugar en el navegador: https://www.amunozo.com/petanque/
 > Cualquier opinión es bienvenida, sobre todo de quienes juegan de verdad. ¡Muchas gracias! 🙏
 
 ## Not drafted yet

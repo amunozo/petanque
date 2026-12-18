@@ -1,6 +1,16 @@
 # Project status & handoff
 
-Last updated: 2026-11-02 (LIVE v0.6.0: second court "Alps" with a Provence | Alps picker on the menu and in online rooms; menu tagline removed). Earlier: 2026-10-29 (tester recruitment posts drafted: store/tester-recruitment.md; portal mode; tappable menu). Read this first in a new session, together with
+Last updated: 2026-12-18. **The game moved to https://www.amunozo.com/petanque/**, and Google Play is dropped:
+Google rejected production access and the owner is not investing more time in the game (a few people still play it).
+Keep it running; no new features unless the owner asks. Older entries below still mention `petanque.amunozo.com`,
+the `amunozo-petanque` GoatCounter site and Play tasks: they are history. What holds now:
+- Site = project page of this repo under www.amunozo.com (no custom domain, no `CNAME`). `petanque.amunozo.com` is a
+  redirect served by `amunozo/petanque-old-domain`; its `sw.js` removes the old offline copy, so keep that repo.
+- GoatCounter site `amunozo` (shared with the homepage): paths `/petanque/`, `/petanque/app`, `/petanque/portal/<name>`,
+  events `petanque-<name>`. The redirect hides the Android referrer, so the old test app now counts as `/petanque/`.
+- The installed Android test app still opens the old address: the game works, with a browser bar on top.
+
+Earlier: 2026-11-02 (LIVE v0.6.0: second court "Alps" with a Provence | Alps picker on the menu and in online rooms; menu tagline removed). Earlier: 2026-10-29 (tester recruitment posts drafted: store/tester-recruitment.md; portal mode; tappable menu). Read this first in a new session, together with
 `CLAUDE.md`. Work happens on branch `ccr-5ca53e30-ms79ka` (the repo's only
 code branch; `gh-pages` is the deploy output).
 
@@ -61,7 +71,7 @@ tell the owner exactly what to change in Play Console *before* it goes live:
   minimal HUD that never covers the court/jack, vivid-but-natural UI, no text
   for celebrations, no ads at launch and **no promises about ads either way**.
 
-## What exists (v0.5.0, live at https://petanque.amunozo.com/)
+## What exists (v0.5.0, live at https://www.amunozo.com/petanque/)
 - Modes: Practice, 1 player vs computer (Easy/Medium/Hard AI in a Web Worker),
   2 players same phone. Match length Quick 7 / Standard 13.
 - Rules: FIPJP-style; jack 6–10 m; boards are dead on contact (art. 18);
@@ -163,11 +173,12 @@ tell the owner exactly what to change in Play Console *before* it goes live:
    `store/tester-recruitment.md` (tick each one as posted).
    2026-10-31: owner posted in 4 subreddits; waiting for testers.
    Rules research: `docs/research/tester-community-rules-2026-10-29.md`.
+   **2026-11-18: closed test complete; owner applied for production access. REJECTED by Google; on 2026-12-18 the owner decided not to pursue Play further.**
 4. Optional: native-speaker check of FR/IT/PT (and ES "mano", "Ordenador").
 
 ## Experiments (preview without touching the live game)
 Push a branch named `exp-<name>` → the deploy workflow publishes it ONLY to
-`https://petanque.amunozo.com/exp/exp-<name>/` (root and `v/` untouched; the
+`https://www.amunozo.com/petanque/exp/exp-<name>/` (root and `v/` untouched; the
 root service worker never serves its shell there). Use for game-feel changes
 the owner wants to try before testers get them. Current experiment: **`exp-feel`** (2026-10-08) — lob/shoot rebalance from
 tester feedback (per-loft noise multipliers, boule landing kick on hard
@@ -196,9 +207,11 @@ snapshot and RoomInfo; additive, PROTOCOL_VERSION unchanged, missing = village);
 downloaded on first pick, then StaleWhileRevalidate cache `venue-derborence`. Menu
 tagline removed (owner). Art pipeline: `npm run art -- --venue derborence …`
 (art/README.md). Release checklist: no new personal data (court id only), Play
-declarations and privacy page unchanged. Open: mountains could be warmer/more
-contrast, big boulder pale, mid-distance spruces washed by fog; one-off +3 textures
-after switching venues (does not grow).
+declarations and privacy page unchanged. On 2026-11-02 the owner played a local
+mountain/boulder/spruce polish, judged it worse and requested its deletion. Original
+art restored, comparison artifacts removed, no commits or deployment. Keep the existing
+Alps map; do not retry that polish unless requested. Open: one-off +3 textures after
+switching venues (does not grow).
 Online play: server DEPLOYED 2026-10-08 at
 https://petanque-server.amunozo-gamedev.workers.dev (GitHub secrets
 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID; deploy-server.yml deploys on
