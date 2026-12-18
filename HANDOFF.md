@@ -1,40 +1,32 @@
 # HANDOFF
 
-**Last updated:** 2026-11-02, Claude Code. Milestone: experimental venue `exp-derborence` (polish round 2 on top of 27932ba).
-Full project state lives in `docs/STATUS.md` — read it first.
+**Last updated:** 2026-12-18, Claude Code. Task: moved the game to the owner's site; only the GoatCounter history merge is left.
+Full project state lives in `docs/STATUS.md`.
 
-## State of the project
-- Main game live at https://petanque.amunozo.com/. `npm run typecheck` clean; `npx vitest run`: 432 passed, 3 skipped (2026-11-02).
-- Second court "Alps" (venue id `derborence`; player-facing name never "Derborence") is playable on branch `exp-derborence`, NOT pushed/released:
-  menu picker Provence | Alps (saved pref, live scene switch behind the menu), "Loading court…" indicator,
-  online: room creator picks, joiner gets it, lobby shows "Quick · 7 · Alps". Art ~6.4 MB, downloaded on first pick, then cached (StaleWhileRevalidate).
-- `?venue=derborence` still works as a dev override.
+## Where things stand
+- Live at https://www.amunozo.com/petanque/ (v0.6.0). `petanque.amunozo.com` redirects there.
+- Google rejected Play production access; the owner is not investing more time in the game. Keep it running, no new features unless asked.
+- Check: `npm run typecheck && npx vitest run` -> 433 passed, 3 skipped (2026-12-18). On a busy machine the heavy AI/room tests can hit
+  their 5 s timeout; rerun before suspecting the code.
 
-## Done in the last session (2026-11-02)
-- f4bce69 / 27932ba / 8cb7d83 / 9683fd6: Derborence art passes (consistent stone light, valley-shade flat light, chalet/shed polish, layered mountains, no "1920").
-- 60e1874 plumbing (pref, room venue field without protocol bump, runtime caching, i18n); 74e967b runtime `setVenue`; next commit: menu/online UI.
-
-## Work in progress
-- None uncommitted after the UI commit.
+## Last changes
+- b62864f: new address everywhere (invites, manifest, privacy page, docs), server accepts both origins, statistics go to GoatCounter
+  site `amunozo` with the `/petanque/` and `petanque-` prefixes. Custom domain removed from this repo.
+- New repo `amunozo/petanque-old-domain` (local copy: `../petanque-old-domain`) serves the redirect. Misc page of `amunozo.github.io` updated.
+- Verified live in a browser: redirect, page count, room creation, WebSocket, Misc links.
 
 ## Next steps
-1. Owner checks the live site (v0.6.0) on the phone: Alps download, picker, online room with the Alps court.
-2. (Done 2026-11-02: site deploy, server deploy and Pages all green; live bundle e770faa; live server stores room venue.)
-3. Optional: tagline "Boules in the village square" on the Alps court; mountains warmer/more contrast; big boulder too pale; mid-distance spruces washed by fog.
-4. Optional: one-off +3 textures after switching venues (does not grow; render layer).
-
-## Decisions made
-- Court names Provence / Alps; picker on the main menu; online = room creator's court for both (no protocol bump, old clients fall back to Provence).
-- Alps art not precached (6.4 MB): downloaded on first pick; compress later if the app grows.
-- Matches start immediately while the court loads (fallback court is playable).
-- Visual/taste work goes to Opus subagents, not DeepSeek.
-- Stones keep faceted silhouettes but shade as one volume (soft normals) instead of per-face random tones.
-- Derborence court is in valley shade (owner, 2026-11-02): even light for gameplay, sun only on the mountains.
+1. Owner exports JSON from both GoatCounter sites (`amunozo-petanque`, `amunozo`). Then
+   `python3 scripts/merge-goatcounter.py PETANQUE.zip AMUNOZO.zip OUT.zip`, import OUT.zip into a throwaway GoatCounter site first, compare
+   totals, then import into `amunozo` once, without "Clear all existing pageviews". The import itself is untested.
+2. After the merge: delete `scripts/merge-goatcounter.py` and, once totals match, the owner can delete the `amunozo-petanque` site.
 
 ## Open questions for the owner
-- Tagline on the Alps court? Release now?
+- Delete the old branch `ccr-6afdd54a-9jqgmf`? (see Watch out)
 
-## Gotchas
-- Derborence models are excluded from the PWA precache (vite.config.ts).
-- `--quick` bakes are noisy in the bounce maps (green/gold blotches on rocks and gravel): always finish with a full bake.
-- Stone colours use a private RNG per stone (`_burn_face` keeps the shared RNG sequence), so stone placements don't move when colours change.
+## Watch out
+- Never add a `CNAME` here. Branch `ccr-6afdd54a-9jqgmf` still has the old one: any push to it redeploys the old build and breaks the new address.
+- Keep the `petanque-old-domain` repo and its `sw.js`: they move returning players off the old offline copy.
+- Commits that only touch docs: add `[skip ci]`, otherwise the site redeploys.
+- Derborence models are excluded from the PWA precache (`vite.config.ts`). `--quick` art bakes are noisy: finish with a full bake.
+- Keep the existing Alps art; the owner rejected the mountain/boulder/spruce polish.
