@@ -21,11 +21,8 @@ Full project state lives in `docs/STATUS.md`.
    totals, then import into `amunozo` once, without "Clear all existing pageviews". The import itself is untested.
 2. After the merge: delete `scripts/merge-goatcounter.py` and, once totals match, the owner can delete the `amunozo-petanque` site.
 
-## Open questions for the owner
-- Delete the old branch `ccr-6afdd54a-9jqgmf`? (see Watch out)
-
 ## Watch out
-- Never add a `CNAME` here. Branch `ccr-6afdd54a-9jqgmf` still has the old one: any push to it redeploys the old build and breaks the new address.
+- Never add a `CNAME` here, and don't push `main` or `ccr-*` branches made before b62864f: they redeploy the old build and domain.
 - Keep the `petanque-old-domain` repo and its `sw.js`: they move returning players off the old offline copy.
 - Commits that only touch docs: add `[skip ci]`, otherwise the site redeploys.
 - Derborence models are excluded from the PWA precache (`vite.config.ts`). `--quick` art bakes are noisy: finish with a full bake.
