@@ -1,6 +1,6 @@
 # HANDOFF
 
-**Last updated:** 2026-12-18, Claude Code. Task: moved the game to the owner's site; only the GoatCounter history merge is left.
+**Last updated:** 2026-12-18, Claude Code. Task: moved the game to the owner's site; finished.
 Full project state lives in `docs/STATUS.md`.
 
 ## Where things stand
@@ -16,10 +16,8 @@ Full project state lives in `docs/STATUS.md`.
 - Verified live in a browser: redirect, page count, room creation, WebSocket, Misc links.
 
 ## Next steps
-1. Owner exports JSON from both GoatCounter sites (`amunozo-petanque`, `amunozo`). Then
-   `python3 scripts/merge-goatcounter.py PETANQUE.zip AMUNOZO.zip OUT.zip`, import OUT.zip into a throwaway GoatCounter site first, compare
-   totals, then import into `amunozo` once, without "Clear all existing pageviews". The import itself is untested.
-2. After the merge: delete `scripts/merge-goatcounter.py` and, once totals match, the owner can delete the `amunozo-petanque` site.
+- None. The owner decided (2026-12-18) not to merge the old statistics: visits before the move stay in the GoatCounter site
+  `amunozo-petanque`, new ones go to `amunozo`.
 
 ## Watch out
 - Never add a `CNAME` here, and don't push `main` or `ccr-*` branches made before b62864f: they redeploy the old build and domain.
